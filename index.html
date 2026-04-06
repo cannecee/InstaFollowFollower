@@ -200,10 +200,18 @@
   document.getElementById('__igNF__')?.remove();
 
   /* ── helpers ── */
-  const APP_ID = '936619743392459';
+  const APP_ID    = '936619743392459';
+  const csrfToken = document.cookie.match(/csrftoken=([^;]+)/)?.[1] || '';
 
   async function igFetch(path) {
-    const r = await fetch(path, { headers: { 'x-ig-app-id': APP_ID } });
+    const r = await fetch(path, {
+      credentials: 'include',
+      headers: {
+        'x-ig-app-id':  APP_ID,
+        'x-csrftoken':  csrfToken,
+        'x-requested-with': 'XMLHttpRequest'
+      }
+    });
     if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + path);
     return r.json();
   }
@@ -219,6 +227,22 @@
       if (cursor) await new Promise(ok => setTimeout(ok, 700));
     } while (cursor);
     return list;
+  }
+
+  /* ── get current user (cookie-first, API fallback) ── */
+  async function getCurrentUser() {
+    // Primary: read user ID directly from Instagram's ds_user_id cookie (no API call needed)
+    const userId = document.cookie.match(/ds_user_id=(\d+)/)?.[1];
+    if (userId) {
+      // Fetch minimal profile info to get username
+      try {
+        const data = await igFetch('/api/v1/users/' + userId + '/info/');
+        return data.user;
+      } catch (_) { /* fall through */ }
+    }
+    // Fallback: accounts endpoint
+    const data = await igFetch('/api/v1/accounts/current_user/?edit=true');
+    return data.user;
   }
 
   /* ── build overlay ── */
@@ -289,8 +313,7 @@
   try {
     status.textContent = '🔍 Kullanıcı bilgisi alınıyor…';
     progBar.style.width = '10%';
-    const userData = await igFetch('/api/v1/accounts/current_user/?edit=true');
-    me = userData.user;
+    me = await getCurrentUser();
 
     status.textContent = '📥 Takipçiler alınıyor…';
     progBar.style.width = '30%';
