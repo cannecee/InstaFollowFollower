@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Takip Etmeyenler</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fafafa;
+      color: #262626;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      padding: 28px 24px;
+      text-align: center;
+      color: white;
+    }
+    header h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+    header p  { margin-top: 6px; font-size: 0.9rem; opacity: 0.85; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 28px 16px; }
+
+    /* ── Steps card ── */
+    .card {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 1rem; font-weight: 700; margin-bottom: 16px;
+      color: #111; display: flex; align-items: center; gap: 8px;
+    }
+
+    .steps-list { list-style: none; padding: 0; counter-reset: step; }
+    .steps-list li {
+      counter-increment: step;
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 0.9rem; color: #444;
+    }
+    .steps-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .steps-list li::before {
+      content: counter(step);
+      min-width: 26px; height: 26px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d);
+      color: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .steps-list li strong { color: #111; }
+    kbd {
+      background: #f0f0f0; border: 1px solid #ccc; border-radius: 4px;
+      padding: 1px 6px; font-size: 0.78rem; font-family: monospace;
+    }
+
+    .note {
+      margin-top: 14px; font-size: 0.8rem; color: #888;
+      background: #f7f7f7; border-radius: 8px; padding: 10px 14px;
+      border-left: 3px solid #e0e0e0;
+    }
+
+    /* ── Script box ── */
+    .script-wrapper { position: relative; }
+
+    textarea#script-area {
+      width: 100%; height: 140px;
+      background: #1e1e2e; color: #cdd6f4;
+      border: none; border-radius: 10px;
+      padding: 16px; font-family: "SF Mono", "Fira Code", monospace; font-size: 0.8rem;
+      resize: none; outline: none; line-height: 1.6;
+    }
+
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(255,255,255,0.15); color: white;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 7px;
+      padding: 5px 12px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.25); }
+    .copy-btn.copied { background: #22c55e; border-color: #22c55e; }
+
+    .open-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; margin-top: 14px; padding: 13px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d);
+      color: white; border: none; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .open-btn:hover { opacity: 0.88; }
+
+    /* ── FAQ ── */
+    details.faq-item { margin-top: 4px; border-radius: 8px; }
+    details.faq-item + details.faq-item { margin-top: 4px; }
+    details.faq-item > summary {
+      cursor: pointer; font-size: 0.88rem; font-weight: 600; color: #444;
+      padding: 9px 10px; list-style: none; display: flex; align-items: center; gap: 8px;
+      border-radius: 8px; transition: background 0.15s;
+    }
+    details.faq-item > summary:hover { background: #f5f5f5; }
+    details.faq-item > summary::-webkit-details-marker { display: none; }
+    details.faq-item > summary::before { content: "▸"; color: #833ab4; font-size: 0.75rem; }
+    details.faq-item[open] > summary::before { content: "▾"; }
+    details.faq-item > p {
+      margin: 2px 0 8px; font-size: 0.83rem; color: #666;
+      line-height: 1.7; padding: 8px 10px 8px 28px;
+      background: #fafafa; border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Instagram Takip Etmeyenler</h1>
+  <p>Veri indirmeye gerek yok — tarayıcı konsolundan çalışır</p>
+</header>
+
+<div class="container">
+
+  <!-- ── Step-by-step ── -->
+  <div class="card">
+    <h2>🚀 Nasıl kullanılır?</h2>
+    <ol class="steps-list">
+      <li>
+        <span>Aşağıdaki <strong>"Kodu Kopyala"</strong> butonuna tıkla</span>
+      </li>
+      <li>
+        <span><strong>Instagram.com</strong>'u aç ve hesabına giriş yap</span>
+      </li>
+      <li>
+        <span>Tarayıcı konsolunu aç: <kbd>F12</kbd> ya da <kbd>Cmd ⌘ + Option + J</kbd></span>
+      </li>
+      <li>
+        <span>Konsola kopyaladığın kodu <strong>yapıştır</strong> ve <kbd>Enter</kbd>'a bas</span>
+      </li>
+      <li>
+        <span>Sonuçlar Instagram sayfasının üzerinde <strong>otomatik açılır</strong></span>
+      </li>
+    </ol>
+    <p class="note">Kod yalnızca tarayıcında çalışır. Hiçbir veri dışarıya gönderilmez, şifre veya token gerekmez.</p>
+  </div>
+
+  <!-- ── Script ── -->
+  <div class="card">
+    <h2>📋 Konsol Kodu</h2>
+    <div class="script-wrapper">
+      <textarea id="script-area" readonly spellcheck="false"></textarea>
+      <button class="copy-btn" id="copy-btn">Kopyala</button>
+    </div>
+    <a class="open-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+      Instagram'ı Aç →
+    </a>
+  </div>
+
+  <!-- ── FAQ ── -->
+  <div class="card">
+    <h2>❓ Sık Sorulan Sorular</h2>
+
+    <details class="faq-item">
+      <summary>Güvenli mi?</summary>
+      <p>Evet. Kod, tarayıcında zaten oturum açık olan hesabının API'sine istek atar. Şifren veya token'ın hiçbir yere gönderilmez. Kodu inceleyebilirsin.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Konsola erişemiyorum / göremiyorum</summary>
+      <p>Chrome/Edge: <kbd>F12</kbd> → "Console" sekmesi. Safari'de önce Geliştirici menüsünü etkinleştirmen gerekebilir: Safari → Tercihler → Gelişmiş → "Menü çubuğunda Geliştir menüsünü göster".</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Hata alıyorum / sonuç çıkmıyor</summary>
+      <p>instagram.com'da giriş yaptığından emin ol ve sayfayı yenileyip tekrar dene. Çok fazla takipçin varsa biraz zaman alabilir; script'in bitmesini bekle.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Takipçi sayım çok fazla, yavaş mı olur?</summary>
+      <p>Binlerce takipçi için birkaç saniye bekleyebilirsin. Rate limit'e takılmamak için istek aralarına otomatik kısa bekleme eklendi.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Konsola kod yapıştıramıyorum (güvenlik uyarısı)</summary>
+      <p>Chrome bazen konsolda yapıştırmayı engeller. Konsola önce <kbd>allow pasting</kbd> yazıp Enter'a bas, ardından kodu tekrar yapıştır.</p>
+    </details>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     THE INJECTABLE SCRIPT  (type="text/plain" → does NOT run here)
+     ═══════════════════════════════════════════════════════════ -->
+<script id="injectable" type="text/plain">
+(async () => {
+  /* ── remove existing overlay if re-run ── */
+  document.getElementById('__igNF__')?.remove();
+
+  /* ── helpers ── */
+  const APP_ID = '936619743392459';
+
+  async function igFetch(path) {
+    const r = await fetch(path, { headers: { 'x-ig-app-id': APP_ID } });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + path);
+    return r.json();
+  }
+
+  async function fetchAll(path) {
+    const list = [];
+    let cursor = null;
+    do {
+      const url = cursor ? path + '&max_id=' + cursor : path;
+      const data = await igFetch(url);
+      list.push(...(data.users || []));
+      cursor = data.next_max_id || null;
+      if (cursor) await new Promise(ok => setTimeout(ok, 700));
+    } while (cursor);
+    return list;
+  }
+
+  /* ── build overlay ── */
+  const host = document.createElement('div');
+  host.id = '__igNF__';
+  Object.assign(host.style, {
+    position: 'fixed', inset: '0',
+    background: 'rgba(0,0,0,0.72)',
+    zIndex: '2147483647',
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'
+  });
+
+  const card = document.createElement('div');
+  Object.assign(card.style, {
+    background: '#fff', borderRadius: '18px',
+    padding: '26px 24px 20px', width: '440px',
+    maxWidth: 'calc(100vw - 32px)', maxHeight: '82vh',
+    display: 'flex', flexDirection: 'column', gap: '14px',
+    boxShadow: '0 24px 64px rgba(0,0,0,0.45)',
+    position: 'relative', overflow: 'hidden'
+  });
+
+  /* close button */
+  const X = document.createElement('button');
+  X.textContent = '✕';
+  Object.assign(X.style, {
+    position: 'absolute', top: '14px', right: '16px',
+    background: '#f0f0f0', border: 'none', borderRadius: '50%',
+    width: '28px', height: '28px', cursor: 'pointer',
+    fontSize: '0.8rem', color: '#555', lineHeight: '28px', textAlign: 'center'
+  });
+  X.onclick = () => host.remove();
+  card.appendChild(X);
+
+  /* title */
+  const H = document.createElement('h2');
+  H.textContent = 'Takip Etmeyenler';
+  Object.assign(H.style, { fontSize: '1.15rem', fontWeight: '800', color: '#111', margin: '0' });
+  card.appendChild(H);
+
+  /* status */
+  const status = document.createElement('p');
+  status.textContent = '⏳ Veriler yükleniyor…';
+  Object.assign(status.style, { fontSize: '0.82rem', color: '#888', margin: '0' });
+  card.appendChild(status);
+
+  /* progress bar */
+  const progWrap = document.createElement('div');
+  Object.assign(progWrap.style, {
+    height: '3px', background: '#f0f0f0', borderRadius: '99px', overflow: 'hidden'
+  });
+  const progBar = document.createElement('div');
+  Object.assign(progBar.style, {
+    height: '100%', width: '0%',
+    background: 'linear-gradient(90deg,#833ab4,#fd1d1d)',
+    borderRadius: '99px', transition: 'width 0.4s ease'
+  });
+  progWrap.appendChild(progBar);
+  card.appendChild(progWrap);
+
+  host.appendChild(card);
+  document.body.appendChild(host);
+  host.addEventListener('click', e => { if (e.target === host) host.remove(); });
+
+  /* ── fetch ── */
+  let me, followers, following;
+  try {
+    status.textContent = '🔍 Kullanıcı bilgisi alınıyor…';
+    progBar.style.width = '10%';
+    const userData = await igFetch('/api/v1/accounts/current_user/?edit=true');
+    me = userData.user;
+
+    status.textContent = '📥 Takipçiler alınıyor…';
+    progBar.style.width = '30%';
+    followers = await fetchAll('/api/v1/friendships/' + me.pk + '/followers/?count=200');
+
+    status.textContent = '📤 Takip edilenler alınıyor…';
+    progBar.style.width = '70%';
+    following = await fetchAll('/api/v1/friendships/' + me.pk + '/following/?count=200');
+    progBar.style.width = '100%';
+  } catch (err) {
+    status.textContent = '❌ Hata: ' + err.message;
+    status.style.color = '#ef4444';
+    progBar.style.background = '#ef4444';
+    return;
+  }
+
+  const followerSet   = new Set(followers.map(u => u.pk));
+  const nonFollowers  = following.filter(u => !followerSet.has(u.pk));
+  nonFollowers.sort((a, b) => a.username.localeCompare(b.username));
+
+  /* ── stats row ── */
+  const stats = document.createElement('div');
+  Object.assign(stats.style, {
+    display: 'grid', gridTemplateColumns: 'repeat(3,1fr)',
+    gap: '8px', textAlign: 'center',
+    padding: '12px 0', borderTop: '1px solid #f0f0f0', borderBottom: '1px solid #f0f0f0'
+  });
+  [
+    ['Takipçin', followers.length],
+    ['Takip Ettiğin', following.length],
+    ['Takip Etmeyen', nonFollowers.length]
+  ].forEach(([lbl, val]) => {
+    const box = document.createElement('div');
+    const n   = document.createElement('div');
+    n.textContent = val;
+    Object.assign(n.style, { fontSize: '1.5rem', fontWeight: '800', color: '#fd1d1d' });
+    const l = document.createElement('div');
+    l.textContent = lbl;
+    Object.assign(l.style, { fontSize: '0.65rem', color: '#999', marginTop: '2px' });
+    box.appendChild(n); box.appendChild(l);
+    stats.appendChild(box);
+  });
+  card.appendChild(stats);
+
+  status.textContent = '@' + me.username + ' · ' + nonFollowers.length + ' kişi seni takip etmiyor';
+
+  /* ── CSV export button ── */
+  if (nonFollowers.length > 0) {
+    const exportBtn = document.createElement('button');
+    exportBtn.textContent = '⬇ CSV İndir';
+    Object.assign(exportBtn.style, {
+      alignSelf: 'flex-end', background: 'none',
+      border: '1px solid #e0e0e0', borderRadius: '7px',
+      padding: '5px 12px', fontSize: '0.78rem', fontWeight: '600',
+      color: '#555', cursor: 'pointer', transition: 'background 0.15s'
+    });
+    exportBtn.onmouseover = () => exportBtn.style.background = '#f5f5f5';
+    exportBtn.onmouseout  = () => exportBtn.style.background = 'none';
+    exportBtn.onclick = () => {
+      const rows = ['username,full_name,profile_url'];
+      nonFollowers.forEach(u => {
+        const url = 'https://www.instagram.com/' + u.username + '/';
+        rows.push([u.username, (u.full_name || '').replace(/,/g, ' '), url].join(','));
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'takip_etmeyenler.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    card.appendChild(exportBtn);
+  }
+
+  if (nonFollowers.length === 0) {
+    const ok = document.createElement('p');
+    ok.textContent = '🎉 Herkesle karşılıklı takipleşiyorsunuz!';
+    Object.assign(ok.style, { textAlign: 'center', color: '#888', padding: '20px 0' });
+    card.appendChild(ok);
+    return;
+  }
+
+  /* ── search ── */
+  const srch = document.createElement('input');
+  srch.type = 'text';
+  srch.placeholder = 'Kullanıcı adı ara…';
+  Object.assign(srch.style, {
+    border: '1px solid #e0e0e0', borderRadius: '8px',
+    padding: '8px 12px', fontSize: '0.85rem',
+    outline: 'none', width: '100%', color: '#262626',
+    background: '#fafafa'
+  });
+  card.appendChild(srch);
+
+  /* ── list ── */
+  const list = document.createElement('div');
+  Object.assign(list.style, {
+    overflowY: 'auto', flex: '1',
+    display: 'flex', flexDirection: 'column'
+  });
+  card.appendChild(list);
+
+  function render(users) {
+    list.textContent = '';
+    if (users.length === 0) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Sonuç bulunamadı';
+      Object.assign(empty.style, { textAlign: 'center', color: '#bbb', padding: '20px', fontSize: '0.85rem' });
+      list.appendChild(empty);
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    users.forEach(u => {
+      const row = document.createElement('a');
+      row.href   = 'https://www.instagram.com/' + encodeURIComponent(u.username) + '/';
+      row.target = '_blank';
+      row.rel    = 'noopener noreferrer';
+      Object.assign(row.style, {
+        display: 'flex', alignItems: 'center', gap: '11px',
+        padding: '9px 4px', borderRadius: '10px',
+        textDecoration: 'none', color: 'inherit',
+        borderBottom: '1px solid #f5f5f5', cursor: 'pointer'
+      });
+      row.onmouseover = () => row.style.background = '#fafafa';
+      row.onmouseout  = () => row.style.background = '';
+
+      /* avatar */
+      const avWrap = document.createElement('div');
+      Object.assign(avWrap.style, { position: 'relative', flexShrink: '0', width: '38px', height: '38px' });
+
+      const av = document.createElement('div');
+      Object.assign(av.style, {
+        width: '38px', height: '38px', borderRadius: '50%',
+        background: 'linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        color: 'white', fontWeight: '700', fontSize: '0.9rem',
+        position: 'absolute', inset: '0'
+      });
+      av.textContent = (u.username[0] || '?').toUpperCase();
+      avWrap.appendChild(av);
+
+      if (u.profile_pic_url) {
+        const img = document.createElement('img');
+        img.src = u.profile_pic_url;
+        Object.assign(img.style, {
+          width: '38px', height: '38px', borderRadius: '50%',
+          objectFit: 'cover', position: 'absolute', inset: '0'
+        });
+        img.onerror = () => img.remove();
+        avWrap.appendChild(img);
+      }
+      row.appendChild(avWrap);
+
+      /* text info */
+      const info = document.createElement('div');
+      Object.assign(info.style, { display: 'flex', flexDirection: 'column', minWidth: '0' });
+
+      const uname = document.createElement('span');
+      uname.textContent = '@' + u.username;
+      Object.assign(uname.style, {
+        fontWeight: '600', fontSize: '0.88rem', color: '#262626',
+        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+      });
+      info.appendChild(uname);
+
+      if (u.full_name) {
+        const fname = document.createElement('span');
+        fname.textContent = u.full_name;
+        Object.assign(fname.style, {
+          fontSize: '0.75rem', color: '#999',
+          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+        });
+        info.appendChild(fname);
+      }
+      row.appendChild(info);
+      frag.appendChild(row);
+    });
+    list.appendChild(frag);
+  }
+
+  render(nonFollowers);
+
+  srch.addEventListener('input', () => {
+    const q = srch.value.toLowerCase().trim();
+    render(q
+      ? nonFollowers.filter(u =>
+          u.username.toLowerCase().includes(q) ||
+          (u.full_name || '').toLowerCase().includes(q))
+      : nonFollowers);
+  });
+})();
+</script>
+
+<script>
+  /* ── Load the injectable script into the textarea ── */
+  const raw = document.getElementById('injectable').textContent.trim();
+  document.getElementById('script-area').value = raw;
+
+  /* ── Copy button ── */
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    navigator.clipboard.writeText(raw).then(() => {
+      this.textContent = '✓ Kopyalandı';
+      this.classList.add('copied');
+      setTimeout(() => {
+        this.textContent = 'Kopyala';
+        this.classList.remove('copied');
+      }, 2200);
+    });
+  });
+</script>
+
+</body>
+</html>
