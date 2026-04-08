@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.canece.instaofficialapp</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>instaofficialapp</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>INSTAGRAM_API_BASE_URL</key>
+	<string>https://graph.instagram.com</string>
+	<key>INSTAGRAM_AUTH_URL</key>
+	<string>https://www.instagram.com/oauth/authorize</string>
+	<key>INSTAGRAM_CLIENT_ID</key>
+	<string>YOUR_INSTAGRAM_CLIENT_ID</string>
+	<key>INSTAGRAM_MEDIA_FIELDS</key>
+	<string>id,caption,media_type,media_url,thumbnail_url,permalink,timestamp</string>
+	<key>INSTAGRAM_MEDIA_LIMIT</key>
+	<integer>12</integer>
+	<key>INSTAGRAM_PROFILE_FIELDS</key>
+	<string>id,username,account_type,name,biography,website,followers_count,follows_count,media_count</string>
+	<key>INSTAGRAM_REDIRECT_URI</key>
+	<string>instaofficialapp://auth</string>
+	<key>INSTAGRAM_SCOPES</key>
+	<string>instagram_business_basic</string>
+	<key>INSTAGRAM_TOKEN_URL</key>
+	<string>https://api.instagram.com/oauth/access_token</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>

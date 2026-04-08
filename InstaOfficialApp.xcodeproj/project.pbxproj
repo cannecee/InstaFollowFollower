@@ -1,0 +1,327 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000011 /* InstaOfficialApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* InstaOfficialApp.swift */; };
+		A10000000000000000000012 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* RootView.swift */; };
+		A10000000000000000000013 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* AuthView.swift */; };
+		A10000000000000000000014 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* DashboardView.swift */; };
+		A10000000000000000000015 /* InstagramDashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* InstagramDashboardViewModel.swift */; };
+		A10000000000000000000016 /* InstagramProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* InstagramProfile.swift */; };
+		A10000000000000000000017 /* InstagramMediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007 /* InstagramMediaItem.swift */; };
+		A10000000000000000000018 /* InstagramError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000008 /* InstagramError.swift */; };
+		A10000000000000000000019 /* InstagramAPIConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* InstagramAPIConfiguration.swift */; };
+		A1000000000000000000001A /* InstagramAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* InstagramAuthService.swift */; };
+		A1000000000000000000001B /* InstagramAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* InstagramAPIClient.swift */; };
+		A1000000000000000000001C /* KeychainTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000C /* KeychainTokenStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000001 /* InstaOfficialApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstaOfficialApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A10000000000000000000003 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		A10000000000000000000004 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		A10000000000000000000005 /* InstagramDashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramDashboardViewModel.swift; sourceTree = "<group>"; };
+		A10000000000000000000006 /* InstagramProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramProfile.swift; sourceTree = "<group>"; };
+		A10000000000000000000007 /* InstagramMediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramMediaItem.swift; sourceTree = "<group>"; };
+		A10000000000000000000008 /* InstagramError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramError.swift; sourceTree = "<group>"; };
+		A10000000000000000000009 /* InstagramAPIConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramAPIConfiguration.swift; sourceTree = "<group>"; };
+		A1000000000000000000000A /* InstagramAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramAuthService.swift; sourceTree = "<group>"; };
+		A1000000000000000000000B /* InstagramAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramAPIClient.swift; sourceTree = "<group>"; };
+		A1000000000000000000000C /* KeychainTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTokenStore.swift; sourceTree = "<group>"; };
+		A1000000000000000000000D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000000000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000000000000000000000F /* InstaOfficialApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = InstaOfficialApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000021 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000022 /* InstaOfficialApp */,
+				A10000000000000000000023 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000022 /* InstaOfficialApp */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000024 /* Views */,
+				A10000000000000000000025 /* ViewModels */,
+				A10000000000000000000026 /* Models */,
+				A10000000000000000000027 /* Services */,
+				A1000000000000000000000D /* Assets.xcassets */,
+				A1000000000000000000000E /* Info.plist */,
+				A10000000000000000000001 /* InstaOfficialApp.swift */,
+			);
+			path = InstaOfficialApp;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000023 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1000000000000000000000F /* InstaOfficialApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000024 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000002 /* RootView.swift */,
+				A10000000000000000000003 /* AuthView.swift */,
+				A10000000000000000000004 /* DashboardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000025 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000005 /* InstagramDashboardViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000026 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000006 /* InstagramProfile.swift */,
+				A10000000000000000000007 /* InstagramMediaItem.swift */,
+				A10000000000000000000008 /* InstagramError.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000027 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000009 /* InstagramAPIConfiguration.swift */,
+				A1000000000000000000000A /* InstagramAuthService.swift */,
+				A1000000000000000000000B /* InstagramAPIClient.swift */,
+				A1000000000000000000000C /* KeychainTokenStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000028 /* InstaOfficialApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000029 /* Build configuration list for PBXNativeTarget "InstaOfficialApp" */;
+			buildPhases = (
+				A1000000000000000000002A /* Sources */,
+				A10000000000000000000020 /* Frameworks */,
+				A1000000000000000000002B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = InstaOfficialApp;
+			productName = InstaOfficialApp;
+			productReference = A1000000000000000000000F /* InstaOfficialApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1000000000000000000002C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					A10000000000000000000028 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+				};
+			};
+			buildConfigurationList = A1000000000000000000002D /* Build configuration list for PBXProject "InstaOfficialApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000021;
+			productRefGroup = A10000000000000000000023 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000028 /* InstaOfficialApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1000000000000000000002B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1000000000000000000002A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000013 /* AuthView.swift in Sources */,
+				A10000000000000000000014 /* DashboardView.swift in Sources */,
+				A1000000000000000000001B /* InstagramAPIClient.swift in Sources */,
+				A10000000000000000000019 /* InstagramAPIConfiguration.swift in Sources */,
+				A10000000000000000000015 /* InstagramDashboardViewModel.swift in Sources */,
+				A10000000000000000000018 /* InstagramError.swift in Sources */,
+				A1000000000000000000001A /* InstagramAuthService.swift in Sources */,
+				A10000000000000000000017 /* InstagramMediaItem.swift in Sources */,
+				A10000000000000000000016 /* InstagramProfile.swift in Sources */,
+				A1000000000000000000001C /* KeychainTokenStore.swift in Sources */,
+				A10000000000000000000011 /* InstaOfficialApp.swift in Sources */,
+				A10000000000000000000012 /* RootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1000000000000000000002E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1000000000000000000002F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A10000000000000000000030 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InstaOfficialApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.canece.InstaOfficialApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000000031 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InstaOfficialApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.canece.InstaOfficialApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000029 /* Build configuration list for PBXNativeTarget "InstaOfficialApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000030 /* Debug */,
+				A10000000000000000000031 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000002D /* Build configuration list for PBXProject "InstaOfficialApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000002E /* Debug */,
+				A1000000000000000000002F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1000000000000000000002C /* Project object */;
+}
