@@ -209,6 +209,7 @@
       headers: {
         'x-ig-app-id':  APP_ID,
         'x-csrftoken':  csrfToken,
+        'x-asbd-id': '129477',
         'x-requested-with': 'XMLHttpRequest'
       }
     });
@@ -229,20 +230,13 @@
     return list;
   }
 
-  /* ── get current user (cookie-first, API fallback) ── */
+  /* ── get current user (cookie-first, no API needed) ── */
   async function getCurrentUser() {
-    // Primary: read user ID directly from Instagram's ds_user_id cookie (no API call needed)
     const userId = document.cookie.match(/ds_user_id=(\d+)/)?.[1];
-    if (userId) {
-      // Fetch minimal profile info to get username
-      try {
-        const data = await igFetch('/api/v1/users/' + userId + '/info/');
-        return data.user;
-      } catch (_) { /* fall through */ }
+    if (!userId) {
+      throw new Error("Lütfen Instagram'a giriş yaptığınızdan emin olun. (ds_user_id bulunamadı)");
     }
-    // Fallback: accounts endpoint
-    const data = await igFetch('/api/v1/accounts/current_user/?edit=true');
-    return data.user;
+    return { pk: userId, username: "Hesabınız" };
   }
 
   /* ── build overlay ── */
